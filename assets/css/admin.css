@@ -1,0 +1,165 @@
+/* ============================================================
+   ZEYTİN EGE — admin.css (yönetici paneli)
+   ============================================================ */
+
+:root {
+    --brand-100: #dcede3;
+    --brand-200: #bcddca;
+    --brand-500: #3f8964;
+    --brand-700: #245941;
+    --brand-800: #1f4736;
+    --brand-900: #1a3a2d;
+    --brand-950: #0e211a;
+    --cream: #faf8f3;
+    --gold: #d9a441;
+    --ink: #1a2e26;
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+.admin-wrap { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
+
+/* Login */
+.admin-login {
+    max-width: 380px;
+    margin: 8vh auto 0;
+    background: #fff;
+    border-radius: 22px;
+    padding: 40px 34px;
+    box-shadow: 0 24px 60px rgba(14, 33, 26, 0.14);
+    text-align: center;
+}
+.admin-login__icon {
+    width: 56px; height: 56px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--brand-800); color: var(--gold);
+    border-radius: 50%;
+}
+.admin-login h1 { font-family: var(--font-display); font-size: 24px; color: var(--brand-900); margin-top: 16px; }
+.admin-login p { color: rgba(26, 46, 38, 0.6); font-size: 13.5px; margin-top: 6px; }
+.admin-login form { margin-top: 22px; }
+.admin-error { color: #b3261e; background: #fdecea; border-radius: 10px; padding: 10px; font-size: 13px; margin-top: 10px; }
+.admin-back { display: inline-block; margin-top: 18px; color: rgba(26, 46, 38, 0.5); font-size: 13px; }
+
+/* Header */
+.admin-header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+    margin-bottom: 28px;
+}
+.admin-header h1 { font-family: var(--font-display); font-size: 28px; color: var(--brand-900); }
+.admin-badge {
+    background: var(--brand-100); color: var(--brand-700);
+    font-size: 12px; font-weight: 600;
+    border-radius: 999px; padding: 6px 14px;
+    margin-right: 8px;
+}
+.admin-badge--db { background: var(--brand-800); color: var(--gold); }
+
+/* Grid */
+.admin-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 22px; align-items: start; }
+.admin-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 10px 30px rgba(14, 33, 26, 0.07);
+}
+.admin-card--wide { grid-column: 1 / -1; }
+.admin-card h2 { font-family: var(--font-display); font-size: 20px; color: var(--brand-900); margin-bottom: 18px; }
+.admin-card label { display: block; font-size: 13px; font-weight: 500; color: var(--brand-800); margin-bottom: 12px; }
+.admin-input {
+    width: 100%;
+    margin-top: 5px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--brand-200);
+    background: var(--cream);
+    font-size: 14px;
+    font-family: inherit;
+}
+.admin-input:focus { outline: none; border-color: var(--brand-500); }
+.admin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin-check { display: flex !important; align-items: center; gap: 8px; cursor: pointer; }
+.admin-check input { width: 16px; height: 16px; accent-color: var(--brand-700); }
+.admin-btn {
+    display: inline-block;
+    background: var(--brand-700);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 24px;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.admin-btn:hover { background: var(--brand-800); transform: translateY(-1px); }
+.admin-btn--sm { padding: 8px 16px; font-size: 12.5px; }
+.admin-btn--danger { background: #fff; color: #b3261e; border: 1.5px solid #f5c6c2; }
+.admin-btn--danger:hover { background: #fdecea; }
+.admin-note { font-size: 13px; color: rgba(26, 46, 38, 0.55); }
+.admin-msg { font-size: 13px; margin-top: 10px; }
+.admin-msg.ok { color: var(--brand-700); }
+.admin-msg.err { color: #b3261e; }
+.admin-file { display: block; margin-top: 14px; font-size: 13px; color: rgba(26, 46, 38, 0.6); cursor: pointer; }
+.admin-file input { margin-top: 6px; font-size: 12px; }
+
+/* Menü editörü */
+.admin-newcat { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-bottom: 22px; }
+.admin-cat {
+    border: 1px solid var(--brand-100);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: rgba(250, 248, 243, 0.6);
+}
+.admin-cat-head { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-bottom: 12px; }
+.admin-cat-head input { margin-top: 0; }
+.admin-item {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--brand-100);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+}
+.admin-item input { margin-top: 0; padding: 8px 10px; font-size: 13px; }
+.admin-thumb { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; }
+.admin-remove {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    background: none; border: 1.5px solid #f5c6c2; border-radius: 9px;
+    color: #b3261e; cursor: pointer; font-size: 16px;
+}
+.admin-remove:hover { background: #fdecea; }
+.admin-upload-btn {
+    background: #fff;
+    border: 1.5px solid var(--brand-200);
+    color: var(--brand-700);
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.admin-upload-btn:hover { border-color: var(--brand-500); }
+
+@media (max-width: 860px) {
+    .admin-grid { grid-template-columns: 1fr; }
+    .admin-item { grid-template-columns: 1fr 1fr; }
+    .admin-newcat { grid-template-columns: 1fr; }
+    .admin-cat-head { grid-template-columns: 1fr; }
+}

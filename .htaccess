@@ -1,0 +1,24 @@
+# Temiz URL'ler (Apache)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Statik dosyalar doğrudan servis edilir
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Sadece bilinen sayfaları yönlendir
+    RewriteRule ^menu/?$ /?page=menu [L,QSA]
+    RewriteRule ^iletisim/?$ /?page=contact [L,QSA]
+    RewriteRule ^admin/?$ /admin/ [L]
+</IfModule>
+
+# Güvenlik: includes/ ve config.php erişimini engelle
+<FilesMatch "^(config\.php|.*\.sql)$">
+    Require all denied
+</FilesMatch>
+
+# Türkçe karakterler için UTF-8
+AddDefaultCharset UTF-8

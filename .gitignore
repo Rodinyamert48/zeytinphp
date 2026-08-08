@@ -1,0 +1,14 @@
+# php
+*.log
+
+# os
+.DS_Store
+Thumbs.db
+
+# ide
+.vscode/
+.idea/
+
+# yerel yapılandırma (şifreler için)
+.env
+.env.local

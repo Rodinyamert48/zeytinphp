@@ -1,0 +1,13 @@
+{
+  "name": "Zeytin Ege Restaurant & Meyhane",
+  "short_name": "Zeytin Ege",
+  "description": "Zeytin Ege Restaurant & Meyhane - Izgara çeşitleri, alkol çeşitleri ve tatlılar. Dalaman/Muğla.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e211a",
+  "theme_color": "#0e211a",
+  "icons": [
+    { "src": "/foto/zeytin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
