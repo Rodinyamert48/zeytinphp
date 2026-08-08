@@ -1,6 +1,15 @@
-# Temiz URL'ler (Apache)
+# ============================================================
+# Zeytin Ege — Apache/cPanel yapılandırması
+# ============================================================
+
 Options -Indexes
 
+# PHP 8 zorunlu (cPanel'de Select PHP Version'dan da ayarlanabilir)
+<IfModule mod_php.c>
+    php_value error_reporting E_ALL
+</IfModule>
+
+# Temiz URL'ler
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
@@ -12,13 +21,31 @@ Options -Indexes
     # Sadece bilinen sayfaları yönlendir
     RewriteRule ^menu/?$ /?page=menu [L,QSA]
     RewriteRule ^iletisim/?$ /?page=contact [L,QSA]
-    RewriteRule ^admin/?$ /admin/ [L]
 </IfModule>
 
-# Güvenlik: includes/ ve config.php erişimini engelle
-<FilesMatch "^(config\.php|.*\.sql)$">
+# Güvenlik: dahili dosyalara erişimi engelle
+<FilesMatch "^(config\.php|.*\.sql|.*\.md)$">
     Require all denied
 </FilesMatch>
 
-# Türkçe karakterler için UTF-8
+<FilesMatch "\.(log|ini|sh|bak)$">
+    Require all denied
+</FilesMatch>
+
+# Türkçe karakterler
 AddDefaultCharset UTF-8
+
+# Sıkıştırma (hız)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Tarayıcı önbelleği (hız)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
