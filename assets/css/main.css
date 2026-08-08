@@ -519,6 +519,17 @@ em { font-style: italic; color: var(--brand-600); }
 .footer__name { color: #fff; font-family: var(--font-display); font-size: 19px; font-weight: 700; }
 .footer__sub { color: var(--gold); font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600; }
 .footer__desc { margin-top: 16px; font-size: 13.5px; color: var(--brand-200); max-width: 340px; }
+.footer__lock {
+    margin-top: 16px;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    color: var(--brand-300);
+    transition: all 0.25s ease;
+}
+.footer__lock:hover { border-color: var(--gold); color: var(--gold); }
 .footer__heading { color: #fff; font-size: 17px; margin-bottom: 16px; }
 .footer__links { list-style: none; }
 .footer__links li { margin-bottom: 10px; font-size: 14px; }

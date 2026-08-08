@@ -151,18 +151,13 @@
         var thumb = item.image
           ? '<img class="menu-item__thumb" src="' + escapeHtml(item.image) + '" alt="">'
           : "";
-        var desc = displayDesc(item);
-        var descHtml = desc
-          ? '<span class="menu-item__desc">' + escapeHtml(desc) + "</span>"
-          : "";
         var price = formatPrice(item.price);
         var priceHtml = price ? '<span class="menu-item__price">' + escapeHtml(price) + "</span>" : "";
         row.innerHTML =
           '<span class="menu-item__name">' + escapeHtml(displayName(item)) + "</span>" +
           thumb +
           '<span class="menu-item__dots"></span>' +
-          priceHtml +
-          descHtml;
+          priceHtml;
         grid.appendChild(row);
       });
 
@@ -236,45 +231,17 @@
     return div.innerHTML;
   }
 
-  /* ---------- WHATSAPP FORM ---------- */
-  var waForm = document.getElementById("waForm");
-  if (waForm) {
-    waForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var err = document.getElementById("waError");
-      var name = document.getElementById("waName").value.trim();
-      var date = document.getElementById("waDate").value;
-      var time = document.getElementById("waTime").value;
-      var guests = document.getElementById("waGuests").value;
-      var note = document.getElementById("waNote").value.trim();
-
-      if (!name || !date || !time) {
-        err.textContent = t("contact_wa_error");
-        err.hidden = false;
-        return;
-      }
-      err.hidden = true;
-
-      var lines = [
-        t("contact_wa_msg"),
-        "",
-        t("contact_wa_f_name") + ": " + name,
-        t("contact_wa_f_date") + ": " + date,
-        t("contact_wa_f_time") + ": " + time,
-        t("contact_wa_f_guests") + ": " + guests
-      ];
-      if (note) lines.push(t("contact_wa_f_note") + ": " + note);
-
-      var url = "https://wa.me/" + waNumber(data.phone) + "?text=" + encodeURIComponent(lines.join("\n"));
-      window.open(url, "_blank");
-      waForm.reset();
-      document.getElementById("waGuests").value = "2";
-    });
-  }
-
   /* ---------- Kilit / Yönetici modal ---------- */
   var adminModal = document.getElementById("adminModal");
   if (adminModal) {
+    var footerLockBtn = document.getElementById("footerLockBtn");
+    if (footerLockBtn) {
+      footerLockBtn.addEventListener("click", function () {
+        adminModal.hidden = false;
+        var inp = document.getElementById("adminLockPass");
+        if (inp) setTimeout(function () { inp.focus(); }, 50);
+      });
+    }
     document.querySelectorAll("[data-close-modal]").forEach(function (el) {
       el.addEventListener("click", function () { adminModal.hidden = true; });
     });

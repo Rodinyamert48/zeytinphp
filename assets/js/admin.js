@@ -65,7 +65,7 @@
   }
 
   /* ---------- İletişim bilgileri ---------- */
-  window.saveInfo = function () {
+  function collectInfo() {
     data.phone = document.getElementById("aPhone").value;
     data.mapsQuery = document.getElementById("aMaps").value;
     data.address = document.getElementById("aAddress").value;
@@ -75,13 +75,30 @@
       text: document.getElementById("aPromoText").value,
       enabled: document.getElementById("aPromoOn").checked
     };
+  }
+
+  // Tüm ayarları (iletişim + menü) tek seferde kaydet
+  window.saveAll = function () {
+    collectInfo();
     persist();
     if (MODE === "db") {
       api("save", data).then(function (r) {
-        showMsg("infoMsg", r.ok ? "Kaydedildi ✓" : "Hata: " + (r.error || ""), r.ok);
+        showMsg("saveAllMsg", r.ok ? "Tüm ayarlar kaydedildi ✓" : "Hata: " + (r.error || ""), r.ok);
       });
     } else {
-      alert("Kaydedildi ✓ (localStorage)");
+      showMsg("saveAllMsg", "Tüm ayarlar kaydedildi ✓ (localStorage)", true);
+    }
+  };
+
+  window.saveInfo = function () {
+    collectInfo();
+    persist();
+    if (MODE === "db") {
+      api("save", data).then(function (r) {
+        showMsg("saveAllMsg", r.ok ? "Kaydedildi ✓" : "Hata: " + (r.error || ""), r.ok);
+      });
+    } else {
+      showMsg("saveAllMsg", "Kaydedildi ✓ (localStorage)", true);
     }
   };
 

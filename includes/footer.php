@@ -12,13 +12,16 @@
                     </div>
                 </div>
                 <p class="footer__desc"><?= esc(t('footer_desc')) ?></p>
+                <button class="footer__lock" id="footerLockBtn" aria-label="<?= esc(t('admin_login_title')) ?>">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </button>
             </div>
             <div class="footer__col">
                 <h4 class="footer__heading"><?= esc(t('footer_quick')) ?></h4>
                 <ul class="footer__links">
-                    <li><a href="/"><?= esc(t('nav_home')) ?></a></li>
-                    <li><a href="/?page=menu"><?= esc(t('nav_menu')) ?></a></li>
-                    <li><a href="/?page=contact"><?= esc(t('nav_contact')) ?></a></li>
+                    <li><a href="<?= esc(page_url('home')) ?>"><?= esc(t('nav_home')) ?></a></li>
+                    <li><a href="<?= esc(page_url('menu')) ?>"><?= esc(t('nav_menu')) ?></a></li>
+                    <li><a href="<?= esc(page_url('contact')) ?>"><?= esc(t('nav_contact')) ?></a></li>
                 </ul>
             </div>
             <div class="footer__col">

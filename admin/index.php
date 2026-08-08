@@ -6,6 +6,8 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/lang.php';
 
+apply_lang_cookie();
+
 $action = $_POST['action'] ?? $_GET['action'] ?? '';
 $authed = ($_SESSION['admin_authed'] ?? false) === true;
 
@@ -123,13 +125,15 @@ $isLocal = !db_available();
 <?php else: ?>
     <!-- PANEL -->
     <header class="admin-header">
-        <h1>Yönetici Paneli</h1>
-        <div>
+        <h1>Admin Panel</h1>
+        <div class="admin-header__actions">
             <?php if ($isLocal): ?><span class="admin-badge">LocalStorage modu</span><?php else: ?><span class="admin-badge admin-badge--db">MySQL</span><?php endif; ?>
-            <a class="admin-btn admin-btn--sm" href="/">Siteyi Görüntüle</a>
-            <a class="admin-btn admin-btn--sm admin-btn--danger" href="/admin/?action=logout">Çıkış</a>
+            <button class="admin-btn" onclick="saveAll()">Ayarları Kaydet</button>
+            <a class="admin-btn admin-btn--outline" href="/">Siteyi Görüntüle</a>
+            <a class="admin-btn admin-btn--danger" href="/admin/?action=logout">Çıkış Yap</a>
         </div>
     </header>
+    <p class="admin-msg" id="saveAllMsg"></p>
 
     <div class="admin-grid">
         <!-- İLETİŞİM -->

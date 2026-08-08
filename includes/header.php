@@ -68,16 +68,6 @@ $active = fn(string $p): string => $page === $p ? ' active' : '';
     <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
-    <!-- Kampanya şeridi -->
-    <?php if (!empty($data['promoBanner']['enabled']) && !empty($data['promoBanner']['text'])): ?>
-    <div class="promo-bar">
-        <div class="container promo-bar__inner">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 4.9 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8L12 2z"/></svg>
-            <?= esc($data['promoBanner']['text']) ?>
-        </div>
-    </div>
-    <?php endif; ?>
-
     <!-- Saat bandı -->
     <div class="hours-bar">
         <div class="container hours-bar__inner">
@@ -88,10 +78,20 @@ $active = fn(string $p): string => $page === $p ? ' active' : '';
         </div>
     </div>
 
+    <!-- Kampanya şeridi (saat bandının altında, altın zemin siyah yazı) -->
+    <?php if (!empty($data['promoBanner']['enabled']) && !empty($data['promoBanner']['text'])): ?>
+    <div class="promo-bar">
+        <div class="container promo-bar__inner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 4.9 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8L12 2z"/></svg>
+            <?= esc($data['promoBanner']['text']) ?>
+        </div>
+    </div>
+    <?php endif; ?>
+
     <!-- Navbar -->
     <header class="navbar">
         <nav class="container navbar__inner">
-            <a href="/" class="navbar__brand">
+            <a href="<?= esc(page_url('home')) ?>" class="navbar__brand">
                 <span class="navbar__logo">Z</span>
                 <span class="navbar__brand-text">
                     <span class="navbar__brand-name">Zeytin Ege</span>
@@ -107,9 +107,9 @@ $active = fn(string $p): string => $page === $p ? ' active' : '';
                 </div>
 
                 <div class="navbar__links">
-                    <a href="/" class="navbar__link<?= $active('home') ?>"><?= esc(t('nav_home')) ?></a>
-                    <a href="/?page=menu" class="navbar__link<?= $active('menu') ?>"><?= esc(t('nav_menu')) ?></a>
-                    <a href="/?page=contact" class="navbar__link<?= $active('contact') ?>"><?= esc(t('nav_contact')) ?></a>
+                    <a href="<?= esc(page_url('home')) ?>" class="navbar__link<?= $active('home') ?>"><?= esc(t('nav_home')) ?></a>
+                    <a href="<?= esc(page_url('menu')) ?>" class="navbar__link<?= $active('menu') ?>"><?= esc(t('nav_menu')) ?></a>
+                    <a href="<?= esc(page_url('contact')) ?>" class="navbar__link<?= $active('contact') ?>"><?= esc(t('nav_contact')) ?></a>
                 </div>
 
                 <button class="navbar__burger" id="navbarBurger" aria-label="menu">
@@ -119,9 +119,9 @@ $active = fn(string $p): string => $page === $p ? ' active' : '';
         </nav>
         <div class="navbar__mobile" id="navbarMobile">
             <div class="container">
-                <a href="/" class="navbar__mobile-link<?= $active('home') ?>"><?= esc(t('nav_home')) ?></a>
-                <a href="/?page=menu" class="navbar__mobile-link<?= $active('menu') ?>"><?= esc(t('nav_menu')) ?></a>
-                <a href="/?page=contact" class="navbar__mobile-link<?= $active('contact') ?>"><?= esc(t('nav_contact')) ?></a>
+                <a href="<?= esc(page_url('home')) ?>" class="navbar__mobile-link<?= $active('home') ?>"><?= esc(t('nav_home')) ?></a>
+                <a href="<?= esc(page_url('menu')) ?>" class="navbar__mobile-link<?= $active('menu') ?>"><?= esc(t('nav_menu')) ?></a>
+                <a href="<?= esc(page_url('contact')) ?>" class="navbar__mobile-link<?= $active('contact') ?>"><?= esc(t('nav_contact')) ?></a>
             </div>
         </div>
     </header>

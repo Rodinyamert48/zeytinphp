@@ -18,9 +18,12 @@
                 <span class="info-card__icon">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2l2 5-2 1a1 1 0 00-.5.7 16 16 0 005.8 5.8 1 1 0 00.7-.5l1-2 5 2v2a2 2 0 01-2 2A16 16 0 013 5z"/></svg>
                 </span>
-                <div>
+                <div class="info-card__body">
                     <p class="info-card__label"><?= esc(t('contact_phone')) ?></p>
-                    <a href="tel:<?= esc(preg_replace('/\s+/', '', $data['phone'])) ?>" class="info-card__value"><?= esc($data['phone']) ?></a>
+                    <div class="info-card__phone-row">
+                        <a href="tel:<?= esc(preg_replace('/\s+/', '', $data['phone'])) ?>" class="info-card__value"><?= esc($data['phone']) ?></a>
+                        <a href="tel:<?= esc(preg_replace('/\s+/', '', $data['phone'])) ?>" class="info-card__call"><?= esc(t('contact_call')) ?></a>
+                    </div>
                 </div>
             </div>
             <div class="info-card">
@@ -48,35 +51,15 @@
             </div>
         </div>
 
-        <!-- WHATSAPP REZERVASYON -->
-        <div class="contact__wa">
+        <!-- REZERVASYON BİLGİ KARTI -->
+        <div class="contact__reserve">
             <div class="wa-card">
-                <h2 class="wa-card__title"><?= esc(t('contact_wa_title')) ?></h2>
-                <p class="wa-card__desc"><?= esc(t('contact_wa_desc')) ?></p>
-                <form id="waForm" class="wa-form">
-                    <div class="wa-form__field wa-form__field--full">
-                        <label for="waName"><?= esc(t('contact_wa_name')) ?></label>
-                        <input type="text" id="waName" class="input">
-                    </div>
-                    <div class="wa-form__field">
-                        <label for="waDate"><?= esc(t('contact_wa_date')) ?></label>
-                        <input type="date" id="waDate" class="input">
-                    </div>
-                    <div class="wa-form__field">
-                        <label for="waTime"><?= esc(t('contact_wa_time')) ?></label>
-                        <input type="time" id="waTime" class="input">
-                    </div>
-                    <div class="wa-form__field">
-                        <label for="waGuests"><?= esc(t('contact_wa_guests')) ?></label>
-                        <input type="number" id="waGuests" class="input" min="1" max="50" value="2">
-                    </div>
-                    <div class="wa-form__field wa-form__field--full">
-                        <label for="waNote"><?= esc(t('contact_wa_note')) ?></label>
-                        <textarea id="waNote" class="input" rows="2"></textarea>
-                    </div>
-                    <p class="form-error" id="waError" hidden></p>
-                    <button type="submit" class="btn btn-wa btn-lg wa-form__full"><?= esc(t('contact_wa_send')) ?></button>
-                </form>
+                <h2 class="wa-card__title"><?= esc(t('cta_reserve')) ?></h2>
+                <p class="wa-card__desc"><?= esc(t('cta_desc')) ?></p>
+                <div class="reserve-actions">
+                    <a href="tel:<?= esc(preg_replace('/\s+/', '', $data['phone'])) ?>" class="btn btn-gold btn-lg"><?= esc(t('contact_call')) ?></a>
+                </div>
+                <p class="wa-card__hours"><?= esc(t('contact_weekdays')) ?>: <?= esc($data['hoursWeekdays']) ?><br><?= esc(t('contact_sunday')) ?>: <?= esc($data['hoursSunday']) ?></p>
             </div>
         </div>
     </div>

@@ -23,7 +23,7 @@ function default_site_data(): array {
                 'kicker' => 'Közde Ustalık',
                 'image' => 'foto/izgara.jpg',
                 'items' => [
-                    ['name' => 'Antrikot', 'nameEn' => 'Sirloin Steak', 'nameDe' => 'Entrecôte', 'desc' => 'Kömür ateşinde, isteğe göre pişmiş', 'descEn' => 'Cooked over charcoal, to your liking', 'descDe' => 'Über Holzkohle, nach Wunsch', 'price' => ''],
+                    ['name' => 'Antrikot', 'nameEn' => 'Sirloin Steak', 'nameDe' => 'Entrecôte', 'price' => ''],
                     ['name' => 'Bonfile', 'nameEn' => 'Tenderloin', 'nameDe' => 'Filetsteak', 'desc' => '', 'price' => ''],
                     ['name' => 'Kuzu Pirzola', 'nameEn' => 'Lamb Chops', 'nameDe' => 'Lammkoteletts', 'desc' => '', 'price' => ''],
                     ['name' => 'Kuzu Kaburga', 'nameEn' => 'Lamb Ribs', 'nameDe' => 'Lammrippchen', 'desc' => '', 'price' => ''],

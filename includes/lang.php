@@ -305,10 +305,30 @@ $LANG = [
 
 function current_lang(): string {
     global $LANG;
-    $lang = $_GET['lang'] ?? ($_SESSION['lang'] ?? 'tr');
+    $lang = $_GET['lang'] ?? ($_COOKIE['ze_lang'] ?? ($_SESSION['lang'] ?? 'tr'));
     if (!array_key_exists($lang, $LANG)) $lang = 'tr';
     $_SESSION['lang'] = $lang;
     return $lang;
+}
+
+// Output başlamadan önce çağrılmalı: ?lang= geldiğinde cookie'yi günceller
+function apply_lang_cookie(): void {
+    if (isset($_GET['lang'])) {
+        $code = $_GET['lang'];
+        if (!in_array($code, ['tr', 'en', 'de'], true)) $code = 'tr';
+        setcookie('ze_lang', $code, time() + 60 * 60 * 24 * 30, '/');
+        $_SESSION['lang'] = $code;
+    }
+}
+
+// Dil korumalı sayfa linki: tüm iç linkler bunu kullanır
+function page_url(string $page): string {
+    $params = $_GET;
+    unset($params['page']);
+    if ($page !== 'home') $params['page'] = $page;
+    $params['lang'] = current_lang();
+    $qs = http_build_query($params);
+    return $qs === '' ? '/' : '/?' . $qs;
 }
 
 function lang_url(string $code): string {

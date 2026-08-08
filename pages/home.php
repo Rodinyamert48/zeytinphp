@@ -1,16 +1,22 @@
 <?php
-$featured = [];
-foreach ($data['categories'] as $cat) {
-    foreach ($cat['items'] as $item) {
-        if (count($featured) < 3) {
-            $item['catId'] = $cat['id'];
-            $item['catTitle'] = $cat['title'];
-            $item['catTitleEn'] = $cat['titleEn'] ?? '';
-            $item['catTitleDe'] = $cat['titleDe'] ?? '';
-            $featured[] = $item;
-        }
-    }
-}
+// Gerçek ziyaretçi yorumları (Google yorumları)
+$reviews = [
+    [
+        'name' => 'İnanç Recel',
+        'stars' => 5,
+        'text' => 'Geçen hafta istanbuldan dalaman havilimanına geldim ama nasıl açım. Havalimanına sadece 5 km mesafede ve yol üstünde. Günbatımı eşliğinde yemeğimi yiyip rakımı yudumladım. Çok güzel atmosferi ve ilgi alakası gayet iyi. Özellikle mezeleri gerçekden leziz. Şahsen memnun kaldım ve yol üstü uğrak mekanım oldu...',
+    ],
+    [
+        'name' => 'Berke',
+        'stars' => 5,
+        'text' => 'Çok beğendim, yol üzerinde olduğu için park yeri bulmak bi tık zor olabilir onun dışında şahane bir yer.',
+    ],
+    [
+        'name' => 'Özlem Kadıoğlu',
+        'stars' => 5,
+        'text' => 'Yeni temiz ve dalamana açılmış çok şık mekan, Aşçısı Burak beyin eli çok lezzetli bir patates cipsini bile harika nasıl yapabilir anlayamadım çıtır çıtırdı… kesinlikle gelmenizi tavsiye ederim aile için çok çok uygun fiyatlarda muhteşem sizler için menüyü de bırakıyorum ayrıca bölgede en güzel şarap tabağını yapan mekan görseli de paylaştım bakabilirsiniz harikaaaa 🤤🤝',
+    ],
+];
 ?>
 
 <!-- HERO -->
@@ -25,8 +31,8 @@ foreach ($data['categories'] as $cat) {
         </h1>
         <p class="hero__desc"><?= esc(t('hero_desc')) ?></p>
         <div class="hero__actions">
-            <a href="/?page=menu" class="btn btn-gold btn-lg"><?= esc(t('hero_menu_cta')) ?></a>
-            <a href="/?page=contact" class="btn btn-outline btn-lg"><?= esc(t('hero_reserve_cta')) ?></a>
+            <a href="<?= esc(page_url('menu')) ?>" class="btn btn-gold btn-lg"><?= esc(t('hero_menu_cta')) ?></a>
+            <a href="<?= esc(page_url('contact')) ?>" class="btn btn-outline btn-lg"><?= esc(t('hero_reserve_cta')) ?></a>
         </div>
     </div>
     <a href="#about" class="hero__scroll" aria-label="scroll">
@@ -68,33 +74,6 @@ foreach ($data['categories'] as $cat) {
     </div>
 </section>
 
-<!-- ÖNE ÇIKAN YEMEKLER -->
-<section class="section section--dark" id="featured">
-    <div class="container">
-        <div class="section-head">
-            <div>
-                <p class="section-kicker section-kicker--gold"><?= esc(t('featured_kicker')) ?></p>
-                <h2 class="section-title section-title--light"><?= esc(t('featured_title')) ?></h2>
-            </div>
-            <a href="/?page=menu" class="btn btn-outline-gold"><?= esc(t('menu_all')) ?> →</a>
-        </div>
-        <div class="featured-grid">
-            <?php foreach ($featured as $f): ?>
-            <a href="/?page=menu#<?= esc($f['catId']) ?>" class="featured-card reveal">
-                <div class="featured-card__img-wrap">
-                    <img src="<?= esc($f['image'] ?: '/foto/izgara.jpg') ?>" alt="<?= esc($f['name']) ?>" class="featured-card__img" loading="lazy">
-                </div>
-                <div class="featured-card__body">
-                    <p class="featured-card__cat"><?= esc($f['catTitle']) ?></p>
-                    <h3 class="featured-card__name"><?= esc($f['name']) ?></h3>
-                    <?php if ($f['desc'] !== ''): ?><p class="featured-card__desc"><?= esc($f['desc']) ?></p><?php endif; ?>
-                </div>
-            </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
 <!-- GALERİ -->
 <section class="section" id="gallery">
     <div class="container">
@@ -119,15 +98,15 @@ foreach ($data['categories'] as $cat) {
             <h2 class="section-title section-title--light"><?= esc(t('reviews_title')) ?></h2>
         </div>
         <div class="reviews">
-            <?php for ($i = 1; $i <= 3; $i++): ?>
+            <?php foreach ($reviews as $r): ?>
             <figure class="review reveal">
-                <div class="review__stars" aria-label="5 yıldız">
-                    <?php for ($s = 0; $s < 5; $s++): ?><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg><?php endfor; ?>
+                <div class="review__stars" aria-label="<?= $r['stars'] ?> yıldız">
+                    <?php for ($s = 0; $s < $r['stars']; $s++): ?><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg><?php endfor; ?>
                 </div>
-                <blockquote class="review__text"><?= esc(t('review_' . $i)) ?></blockquote>
-                <figcaption class="review__name">— <?= esc(t('review_' . $i . '_name')) ?></figcaption>
+                <blockquote class="review__text"><?= esc($r['text']) ?></blockquote>
+                <figcaption class="review__name">— <?= esc($r['name']) ?></figcaption>
             </figure>
-            <?php endfor; ?>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
@@ -141,7 +120,7 @@ foreach ($data['categories'] as $cat) {
         <h2 class="cta__title"><?= esc(t('cta_title_a')) ?> <em><?= esc(t('cta_title_b')) ?></em></h2>
         <p class="cta__desc"><?= esc(t('cta_desc')) ?></p>
         <div class="cta__actions">
-            <a href="/?page=contact" class="btn btn-gold btn-lg"><?= esc(t('cta_reserve')) ?></a>
+            <a href="<?= esc(page_url('contact')) ?>" class="btn btn-gold btn-lg"><?= esc(t('cta_reserve')) ?></a>
             <a href="tel:<?= esc(preg_replace('/\s+/', '', $data['phone'])) ?>" class="btn btn-outline btn-lg"><?= esc($data['phone']) ?></a>
         </div>
     </div>

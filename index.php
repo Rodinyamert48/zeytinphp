@@ -6,6 +6,9 @@ require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/lang.php';
 
+// Dil cookie'sini output başlamadan güncelle (headers already sent hatasını önler)
+apply_lang_cookie();
+
 $page = $_GET['page'] ?? 'home';
 $allowed = ['home', 'menu', 'contact'];
 if (!in_array($page, $allowed, true)) {
