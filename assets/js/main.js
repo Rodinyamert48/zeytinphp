@@ -20,6 +20,16 @@
 
   var data = localData || rawData;
 
+  // Kampanya şeridini localStorage'daki veriyle güncelle (PHP render'ını düzeltir)
+  function updatePromoBar() {
+    var bar = document.getElementById("promoBar");
+    if (!bar) return;
+    var textEl = document.getElementById("promoBarText");
+    var pb = (data && data.promoBanner) || { text: "", enabled: false };
+    if (textEl) textEl.textContent = pb.text || "";
+    bar.hidden = !(pb.enabled && pb.text);
+  }
+
   // localStorage modunda admin değişikliği bu sayfaya da yansır
   window.addEventListener("storage", function (e) {
     if (e.key === LS_KEY && e.newValue) {
@@ -27,6 +37,7 @@
         var p = JSON.parse(e.newValue);
         if (p && Array.isArray(p.categories)) {
           data = p;
+          updatePromoBar();
           if (typeof window.initMenu === "function") window.initMenu();
           if (typeof window.initInfo === "function") window.initInfo();
         }
@@ -297,4 +308,5 @@
   }
 
   window.initMenu();
+  updatePromoBar();
 })();

@@ -80,10 +80,17 @@ $active = fn(string $p): string => $page === $p ? ' active' : '';
 
     <!-- Kampanya şeridi (saat bandının altında, altın zemin siyah yazı) -->
     <?php if (!empty($data['promoBanner']['enabled']) && !empty($data['promoBanner']['text'])): ?>
-    <div class="promo-bar">
+    <div class="promo-bar" id="promoBar">
         <div class="container promo-bar__inner">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 4.9 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8L12 2z"/></svg>
-            <?= esc($data['promoBanner']['text']) ?>
+            <span id="promoBarText"><?= esc($data['promoBanner']['text']) ?></span>
+        </div>
+    </div>
+    <?php else: ?>
+    <div class="promo-bar" id="promoBar" hidden>
+        <div class="container promo-bar__inner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 4.9 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8L12 2z"/></svg>
+            <span id="promoBarText"></span>
         </div>
     </div>
     <?php endif; ?>
